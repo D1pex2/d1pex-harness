@@ -1,110 +1,108 @@
 # d1pex-harness
 
-### Мои правила и навыки для Codex, Antigravity и Claude Code
+Единая обвязка для **Codex**, **Antigravity** и **Claude Code** с упором на разработку 1С: модульные правила, навыки (skills), хуки автоподключения правил 1С и скрипт синхронизации без дублей.
 
-[![Codex](https://img.shields.io/badge/Codex-primary-111827)](https://github.com/openai/codex)
-[![Antigravity](https://img.shields.io/badge/Antigravity-supported-4285F4)](https://antigravity.google/docs/getting-started)
-[![Claude Code](https://img.shields.io/badge/Claude_Code-compatible_skills-D97757)](https://code.claude.com/docs/en/overview)
-[![1C](https://img.shields.io/badge/1C-development-F7D44C)](skills/1c-development-rules/SKILL.md)
+## Архитектура
 
-Моя обвязка для установки на другой мой ПК или ПК коллеги: личные правила работы агента, собственные навыки и дополнения, хуки подключения правил 1С и ссылки на сторонние инструменты. Основной сценарий - разработка и сопровождение 1С.
+Все общие файлы хранятся в этом репозитории как единый источник правды и раскладываются по трем слоям через **NTFS Junction** (`-Mode Link`) или копирование (`-Mode Copy`):
 
-Здесь только то, что нужно для использования. Сторонние наборы устанавливаются нативно из своих репозиториев. Мои навыки копируются целыми каталогами. Установщика и готового конфига с моей машины нет.
+- **Слой `shared` (`~/.agents/skills/` + `~/.claude/skills/`)** - общие навыки для Codex, Antigravity и Claude Code (Antigravity и Codex читают `~/.agents/skills/` напрямую, поэтому дублей между ними нет).
+- **Слой `codexOnly` (`~/.codex/skills/`)** - навыки, нужные только Codex (`superpowers-extras`), чтобы не засорять контекст Antigravity.
+- **Слой `agyOnly` (`~/.gemini/config/plugins/d1pex-harness/skills/`)** - 7 методологических навыков Superpowers без оркестрации (в Antigravity оркестрацию закрывают встроенные `/swarm`, `invoke_subagent`, `run_workflow`).
+- **Внешние наборы (`externalSkillPacks`)** - сторонние плагины, которые нужно пробросить в другие агенты (например, `ui-ux-pro-max` из плагина Antigravity -> `~/.codex/skills/` и `~/.claude/skills/`).
+- **Хуки (`hooks/`)** - единый каталог хуков линкуется в `~/.agents/hooks/` (Codex + Claude) и `~/.gemini/config/plugins/d1pex-harness/hooks/` (Antigravity).
 
-[Установка для агента](INSTALL.md) | [Правила](AGENTS.md) | [Мои навыки](#мои-навыки) | [Сторонние проекты](SOURCES.md)
-
-## Быстрый старт
-
-Передайте агенту:
-
-```text
-Настрой d1pex-harness по инструкции:
-https://github.com/D1pex2/d1pex-harness/blob/main/INSTALL.md
-
-Установи нужные сторонние компоненты нативно по ссылкам.
-Перенеси мои правила и выбранные локальные навыки.
-Сохрани существующие настройки и проверь результат.
-```
-
-Или начните самостоятельно:
-
-```bash
-git -c core.longpaths=true clone https://github.com/D1pex2/d1pex-harness.git
-cd d1pex-harness
-```
-
-Дальше следуйте [INSTALL.md](INSTALL.md): агент проверит зависимости на целевом ПК, установит выбранные внешние наборы, перенесет локальные файлы и проверит результат. Для Codex, Antigravity и Claude Code отличаются каталоги правил, навыков и регистрация хуков.
-
-## Как устроено
+## Структура репозитория
 
 ```text
 d1pex-harness/
-|-- AGENTS.md        Мои правила без персональных путей
-|-- skills/          27 локальных навыков с нужными ресурсами
-|-- hooks/           Подключение правил 1С для Codex и Antigravity
-|-- rules/           Протокол самопроверки
-|-- SOURCES.md       Чужие навыки, плагины и MCP: ссылки и назначение
-|-- INSTALL.md       Инструкция установки для агента
-`-- NOTICE.md        Авторство и атрибуция
+├── harness-layout.json       # Декларативная карта слоев, правил, хуков и очистки
+├── scripts/
+│   └── sync-harness.ps1      # Синхронизация (Link / Copy / DryRun) и проверка 0 дублей
+├── rules/
+│   ├── core.md               # Единое краткое ядро правил для всех агентов
+│   ├── codex.md              # Платформенная дельта для Codex
+│   ├── antigravity.md        # Платформенная дельта для Antigravity
+│   ├── claude.md             # Платформенная дельта для Claude Code
+│   └── quality-check.md      # Подробный чек-лист самопроверки для немелких задач
+├── AGENTS.md                 # Сгенерированные правила для Codex (core + codex)
+├── antigravity.md            # Сгенерированные правила для Antigravity (core + antigravity)
+├── CLAUDE.md                 # Сгенерированные правила для Claude Code (core + claude)
+├── hooks/                    # Автоподключение 1c-development-rules по признакам проекта 1С
+├── skills/                   # 24 навыка (разработка 1С, БСП, ЗУП, запросы, среда)
+├── INSTALL.md                # Подробная инструкция установки
+├── SOURCES.md                # Сторонние плагины и MCP-серверы
+└── NOTICE.md                 # Уведомления об источниках и лицензиях
 ```
 
-Правила задают границы работы. Навыки описывают способы решения задач. Хуки подключают предметные правила в нужный момент. MCP дает доступ к внешним инструментам.
+## Быстрый старт и обновление
 
-Скрипты и справочники внутри навыков оставлены там, где они нужны для работы: проверки BSL и запросов, поиск API БСП, шаги Vanessa и другие предметные операции. Служебной обвязки для упаковки и установки окружения нет.
+Синхронизация всех трех агентов на рабочей машине (NTFS Junction напрямую в репозиторий):
 
-## Мои навыки
+```powershell
+pwsh -NoProfile -File .\scripts\sync-harness.ps1 -Mode Link
+```
 
-| Направление | Что использовать |
-| --- | --- |
-| Правила и архитектура 1С | [1c-development-rules](skills/1c-development-rules/SKILL.md), [1c-architecture-patterns](skills/1c-architecture-patterns/SKILL.md) |
-| BSL и ревью | [1c-bsl-validate](skills/1c-bsl-validate/SKILL.md), [1c-code-review](skills/1c-code-review/SKILL.md), [проверка эквивалентности](skills/1c-refactor-equivalence-check/SKILL.md) |
-| Запросы и метаданные | [составление запросов](skills/composing-1c-queries/SKILL.md), [валидация](skills/1c-query-validate/SKILL.md), [оптимизация](skills/1c-query-optimization/SKILL.md), [индекс конфигурации](skills/1c-config-index/SKILL.md) |
-| БСП и ЗУП | [API БСП](skills/1c-bsp-api/SKILL.md), [паттерны БСП](skills/1c-ssl-patterns/SKILL.md), [команды](skills/1c-bsp-command/SKILL.md), [регистрация](skills/1c-bsp-registration/SKILL.md), [кадровый API ЗУП](skills/zup-hr-api-reference/SKILL.md) |
-| Обработки и расширения | [полный цикл EPF](skills/1c-epf-full-cycle/SKILL.md), [полный цикл CFE](skills/1c-cfe-full-cycle/SKILL.md) |
-| Хранилище и поддержка | [1c-storage-ops](skills/1c-storage-ops/SKILL.md), [1c-support-state](skills/1c-support-state/SKILL.md) |
-| Проверка интерфейса | [веб-сессия 1С](skills/1c-web-session/SKILL.md), [шаги Vanessa](skills/1c-vanessa-steps/SKILL.md) |
-| Настройка проектов | [init-1c-repo](skills/init-1c-repo/SKILL.md), [setup-1c-workspace](skills/setup-1c-workspace/SKILL.md), [setup-codex-env](skills/setup-codex-env/SKILL.md), [setup-antigravity-env](skills/setup-antigravity-env/SKILL.md) |
-| Дополнения | [superpowers-extras](skills/superpowers-extras/SKILL.md), [Helium](skills/helium-browser/SKILL.md), [Open WebUI](skills/openwebui-admin-via-browser/SKILL.md) |
+Предпросмотр без изменений:
 
-Полный состав виден в [skills/](skills). Перед использованием читайте SKILL.md: отдельным навыкам нужны PowerShell, Python, платформа 1С или сторонний набор 1C Skills.
+```powershell
+pwsh -NoProfile -File .\scripts\sync-harness.ps1 -Mode Link -DryRun
+```
 
-## Хуки
+Развертывание копированием (для новой машины или без junction):
 
-Общий детектор [one-c-detector.js](hooks/one-c-detector.js) 1.1.0 работает самостоятельно и распознает проекты, файлы и MCP 1С для Codex, Antigravity и Claude Code.
+```powershell
+pwsh -NoProfile -File .\scripts\sync-harness.ps1 -Mode Copy
+```
 
-Для Codex ([one-c-rules.js](hooks/one-c-rules.js) 1.1.0, шаблон [hooks.json](hooks/hooks.json)):
+### Как редактировать и обновлять
 
-- `SessionStart`: доставить правила для проекта 1С при старте.
-- `PreToolUse`: распознать работу с 1С и при необходимости добавить полный текст правил.
+- **Правка существующего навыка или хука:** редактируйте файл прямо в `skills/` или `hooks/` - в режиме `Link` изменения действуют в Codex, Antigravity и Claude мгновенно.
+- **Правка общих правил:** редактируйте `rules/core.md` (или дельту `rules/<agent>.md`), затем запустите `scripts/sync-harness.ps1` - скрипт пересоберет `AGENTS.md`, `antigravity.md` (с `trigger: always_on`) и `CLAUDE.md` и разложит их по всем агентам.
+- **Добавление или удаление навыка:** обновите `harness-layout.json` и запустите `scripts/sync-harness.ps1` - скрипт обновит ссылки и проверит, что дублей `0`.
 
-Для Claude Code (тот же [one-c-rules.js](hooks/one-c-rules.js), шаблон [hooks.claude.json](hooks/hooks.claude.json)):
+## Состав навыков (`skills/`)
 
-- `SessionStart`: доставить правила для проекта 1С при старте.
-- `UserPromptSubmit`: один раз на запрос распознать 1С по рабочей папке и путям в тексте запроса.
-- `PreToolUse` только для правок файлов и MCP BSL Context, Code Index и BslEdit: правила гарантированно приходят до правки BSL вне проекта 1С. Чтение, поиск и команды оболочки хук не запускают, это экономит около 0.13 с на каждый такой вызов.
+### Разработка и архитектура 1С
+| Навык | Назначение |
+| :--- | :--- |
+| `1c-development-rules` | Обязательное ядро правил 1С (автоподключается хуками) + тематические модули в `references/` (запросы, метаданные/версионирование, формы, ловушки инструментов, безопасный режим) |
+| `1c-architecture-patterns` | Архитектурные паттерны и разделение ответственности в конфигурациях и расширениях 1С |
+| `1c-code-review` | Ревью кода 1С по базе правил и типовых дефектов |
+| `1c-bsl-validate` | Статическая проверка модулей BSL и синтаксиса |
+| `1c-config-index` | Работа с индексом конфигурации (`code-index`) |
+| `1c-support-state` | Проверка и учет состояния поддержки объектов конфигурации |
+| `1c-refactor-equivalence-check` | Проверка эквивалентности рефакторинга через `1cv8c /Execute` с построчным сравнением |
 
-Для Antigravity ([one-c-rules-antigravity.js](hooks/one-c-rules-antigravity.js) 1.0.0, шаблон [hooks.antigravity.json](hooks/hooks.antigravity.json)):
+### Запросы 1С
+| Навык | Назначение |
+| :--- | :--- |
+| `composing-1c-queries` | Составление и отладка запросов 1С (модульная структура в `references/`) |
+| `1c-query-validate` | Проверка корректности текстов запросов 1С |
+| `1c-query-optimization` | Диагностика и оптимизация производительности запросов 1С |
 
-- `SessionStart`: доставить правила для проекта 1С при старте через `injectSteps`.
-- `PreInvocation`: распознать работу с 1С и при необходимости добавить полный текст правил перед ходом модели.
-- `PostToolUse`: read-only фиксация активности 1С (по файлам `.bsl`/`.v8-project.json` и MCP 1С) без влияния на разрешения инструментов, чтобы следующий `PreInvocation` сразу подключил правила.
+### БСП, ЗУП, расширения, обработки и тесты
+| Навык | Назначение |
+| :--- | :--- |
+| `1c-bsp-api` | Офлайн-справочник API БСП (модули, методы, сигнатуры, контексты) |
+| `1c-ssl-patterns` | Прикладные сценарии БСП (порядок вызовов, механизмы, антипаттерны) |
+| `1c-bsp-registration` | Регистрация дополнительных отчетов и обработок в БСП |
+| `1c-bsp-command` | Добавление команд в внешние обработки и отчеты БСП |
+| `1c-cfe-full-cycle` | Полный цикл работы с расширением конфигурации (CFE) |
+| `1c-epf-full-cycle` | Полный цикл разработки и сборки внешней обработки (EPF) |
+| `1c-vanessa-steps` | Реестр 1569 шагов Vanessa Automation и валидация `.feature`-сценариев |
+| `zup-hr-api-reference` | Справочник API 1С:ЗУП 3.1 (кадры, расчеты, СФР/СЭДО) |
 
-В обычном проекте хуки молчат. Одинаковые правила доставляются один раз на сессию, после нового старта или изменения текста доставляются снова. При `EVENTLOG_AUTORUN` хуки отключены. Состояние доставки создается локально и в репозиторий не входит.
-
-Наблюдатель и проверки Stop не используются. Тестирование результата и обновление session.md задаются правилами и навыками.
+### Среда, репозитории и инструменты
+| Навык | Назначение |
+| :--- | :--- |
+| `init-1c-repo` | Инициализация Git-репозитория 1С-проекта из серверной базы |
+| `setup-1c-workspace` | Настройка индексов (`code-index`, `bsl-context`) и `.v8-project.json` проекта |
+| `setup-antigravity-env` | Runbook развертывания и проверки среды Antigravity (`disable-model-invocation`) |
+| `setup-codex-env` | Runbook развертывания и проверки среды Codex (`disable-model-invocation`) |
+| `openwebui-admin-via-browser` | Администрирование Open WebUI через браузер и его API со страницы |
+| `superpowers-extras` | Дополнения к Superpowers (только Codex и Claude) |
 
 ## Сторонние компоненты
 
-Основа процесса - [Superpowers](https://github.com/obra/superpowers). Операции с исходниками и базами 1С - [1C Skills](https://github.com/Nikolay-Shirokov/cc-1c-skills). Разбор планов и предметной области - [Matt Pocock Skills](https://github.com/mattpocock/skills).
-
-Для инструментов использую Playwright MCP, BSL Context, Code Index и BslEdit. Остальные навыки подключаются по задаче. Все ссылки с пояснениями собраны в [SOURCES.md](SOURCES.md).
-
-## Переносимость
-
-Набор синхронизирован с моим окружением на 21.11.2026. Персональные пути и привязки к конкретной установке убраны, клиентские подключения и секреты не включены. Изменения на машине не попадают сюда автоматически.
-
-В Codex используются `AGENTS.md`, `~/.agents/skills/` и хук `one-c-rules.js`. В Antigravity используются `~/.gemini/config/AGENTS.md` (или проектный `AGENTS.md`), `~/.gemini/config/skills/` (или `<проект>/.agents/skills/`), `~/.gemini/config/mcp_config.json` и хук `one-c-rules-antigravity.js`. В Claude Code используются `~/.claude/CLAUDE.md` со ссылкой на общий AGENTS.md, `~/.claude/skills/` и хук `one-c-rules.js` с шаблоном `hooks.claude.json`.
-
-История main начинается с текущего очищенного снимка. Старые копии по SHA, кэшам, PR или форкам GitHub могут оставаться доступными.
-
-Авторство и лицензии компонентов: [NOTICE.md](NOTICE.md).
+Плагины (`1c-skills`, `superpowers`, `ui-ux-pro-max`, `gdrive`), сторонние навыки (`grilling`, `domain-modeling`, `llm-council`) и MCP-серверы (`bsl-context`, `code-index`, `one-c-form-viewer`, `playwright`) устанавливаются отдельно - см. [SOURCES.md](SOURCES.md) и [INSTALL.md](INSTALL.md).

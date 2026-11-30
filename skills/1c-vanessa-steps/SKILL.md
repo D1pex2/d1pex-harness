@@ -1,6 +1,6 @@
 ---
 name: 1c-vanessa-steps
-description: "Реестр шагов Vanessa Automation (BDD для 1С:Предприятие) - 1569 шагов с описаниями, поиск шага по смыслу и валидация готового сценария .feature. Используй ВСЕГДА, когда пишешь, правишь или проверяешь сценарии Vanessa на Gherkin: модель уверенно сочиняет шаги, которых в Vanessa нет, и такой сценарий падает только на прогоне. Триггеры: написать сценарий Vanessa, BDD-тест для 1С, feature-файл, Gherkin для 1С, какой шаг открывает форму, есть ли такой шаг, проверь сценарий, валидация feature, Turbo Gherkin, шаги Ванессы."
+description: "Реестр шагов Vanessa Automation (1569 шагов BDD/Gherkin для 1С): поиск шагов и валидация .feature-сценариев. Используй всегда при написании, правке и проверке сценариев Vanessa."
 argument-hint: "search <запрос> | validate <файл.feature> | stats"
 allowed-tools:
   - Bash
