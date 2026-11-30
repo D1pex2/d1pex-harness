@@ -1,0 +1,81 @@
+{
+  "version": "1.0.0",
+  "description": "Декларативная раскладка d1pex-harness для Codex, Antigravity и Claude Code.",
+  "skills": {
+    "shared": [
+      "1c-architecture-patterns",
+      "1c-bsl-validate",
+      "1c-bsp-api",
+      "1c-bsp-command",
+      "1c-bsp-registration",
+      "1c-cfe-full-cycle",
+      "1c-code-review",
+      "1c-config-index",
+      "1c-development-rules",
+      "1c-epf-full-cycle",
+      "1c-query-optimization",
+      "1c-query-validate",
+      "1c-refactor-equivalence-check",
+      "1c-ssl-patterns",
+      "1c-support-state",
+      "1c-vanessa-steps",
+      "composing-1c-queries",
+      "init-1c-repo",
+      "openwebui-admin-via-browser",
+      "setup-1c-workspace",
+      "setup-antigravity-env",
+      "setup-codex-env",
+      "zup-hr-api-reference"
+    ],
+    "codexOnly": [
+      "superpowers-extras",
+      "1c-storage-ops",
+      "1c-web-session"
+    ],
+    "claudeExtra": [
+      "superpowers-extras"
+    ]
+  },
+  "cleanupFromAgentsSkills": [
+    "helium-browser",
+    "hatch-pet",
+    "task-observer",
+    "synced",
+    "superpowers-extras",
+    "1c-storage-ops",
+    "1c-web-session"
+  ],
+  "cleanupFromClaudeSkills": [
+    "helium-browser"
+  ],
+  "rules": {
+    "core": "rules/core.md",
+    "targets": {
+      "codex": {
+        "delta": "rules/codex.md",
+        "repoOutput": "AGENTS.md",
+        "deployPath": "~/.codex/AGENTS.md",
+        "frontmatter": ""
+      },
+      "antigravity": {
+        "delta": "rules/antigravity.md",
+        "repoOutput": "antigravity.md",
+        "deployPath": "~/.gemini/config/plugins/d1pex-harness/rules/antigravity.md",
+        "frontmatter": "---\ntrigger: always_on\n---\n\n"
+      },
+      "claude": {
+        "delta": "rules/claude.md",
+        "repoOutput": "CLAUDE.md",
+        "deployPath": "~/.claude/CLAUDE.md",
+        "frontmatter": ""
+      }
+    }
+  },
+  "hooks": {
+    "source": "hooks",
+    "targets": [
+      "~/.agents/hooks",
+      "~/.gemini/config/plugins/d1pex-harness/hooks"
+    ]
+  }
+}
