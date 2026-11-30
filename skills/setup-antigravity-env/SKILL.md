@@ -1,6 +1,6 @@
 ---
 name: setup-antigravity-env
-version: "1.0.0"
+version: "1.0.1"
 description: Установка, обновление и проверка среды Antigravity, навыков, плагинов, хуков и MCP без замены действующих настроек пользователя.
 disable-model-invocation: true
 ---
@@ -14,7 +14,7 @@ disable-model-invocation: true
 ## Навыки и плагины
 
 - Предпочитай один источник каждого набора. Глобальные навыки Antigravity лежат в `~/.gemini/config/skills/`, проектные - в `<проект>/.agents/skills/`, плагины - в `~/.gemini/config/plugins/`.
-- Не создавай дубли одного навыка одновременно в `~/.gemini/config/skills/` и внутри плагина в `~/.gemini/config/plugins/<имя>/skills/`. При смене источника сначала сравни версии и локальные правки.
+- Не создавай дубли одного навыка одновременно в `~/.gemini/config/skills/`, `~/.agents/skills/` и внутри плагина в `~/.gemini/config/plugins/<имя>/skills/` (Antigravity автоматически читает `~/.agents/skills/`, поэтому при совместной работе с Codex общие навыки держи в `~/.agents/skills/`, а в плагине `d1pex-harness` оставляй только уникальные для Antigravity методологические навыки, правила, хуки и MCP). При смене источника сначала сравни версии и локальные правки.
 - Сторонние наборы с манифестом плагина ставь штатно через `agy plugin install <url-или-имя>` или через `Customizations > Marketplace`. Не держи постоянно включенными тяжелые плагины, если они не нужны в текущих задачах (например, `ui-ux-pro-max` для UI или `chrome-devtools-plugin`, если уже используется встроенный `browser` или `playwright` MCP).
 - При совместном использовании `1c-skills` (`cc-1c-skills`) и локальных навыков `d1pex-harness` убери пересечения: не ставь `1c-storage-ops` (используй `db-repo` из `1c-skills`) и `1c-web-session` (используй `web-*` из `1c-skills`), а внутри `1c-skills` перенеси в `skills_disabled` дубли `support-edit` (вместо него `1c-support-state`), `epf-bsp-add-command` (вместо него `1c-bsp-command`) и `epf-bsp-init` (вместо него `1c-bsp-registration`).
 - Не переноси в Antigravity навыки-обертки и оркестрацию из Codex/Claude Code, дублирующие встроенные механизмы (`invoke_subagent`, `swarm`, `run_workflow`, `update_steps`, `/grill-me`): `using-superpowers`, `superpowers-extras`, `diagnosing-superpowers`, `using-git-worktrees`, `dispatching-parallel-agents`, `subagent-driven-development`, `writing-plans`, `executing-plans`, `finishing-a-development-branch`, `grill-me`, `grill-with-docs`, `task-observer`, `setup-codex-env`. Из Superpowers имеет смысл переносить только методологию (`brainstorming`, `grilling`, `systematic-debugging`, `test-driven-development`, `verification-before-completion`, `requesting-code-review`, `receiving-code-review`).
