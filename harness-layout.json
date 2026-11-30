@@ -28,9 +28,7 @@
       "zup-hr-api-reference"
     ],
     "codexOnly": [
-      "superpowers-extras",
-      "1c-storage-ops",
-      "1c-web-session"
+      "superpowers-extras"
     ],
     "claudeExtra": [
       "superpowers-extras"
@@ -42,6 +40,10 @@
     "task-observer",
     "synced",
     "superpowers-extras",
+    "1c-storage-ops",
+    "1c-web-session"
+  ],
+  "cleanupFromCodexSkills": [
     "1c-storage-ops",
     "1c-web-session"
   ],
@@ -77,5 +79,15 @@
       "~/.agents/hooks",
       "~/.gemini/config/plugins/d1pex-harness/hooks"
     ]
-  }
+  },
+  "externalSkillPacks": [
+    {
+      "name": "ui-ux-pro-max",
+      "source": "~/.gemini/config/plugins/ui-ux-pro-max/.claude/skills",
+      "targets": [
+        "~/.codex/skills",
+        "~/.claude/skills"
+      ]
+    }
+  ]
 }

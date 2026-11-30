@@ -128,6 +128,15 @@ foreach ($name in $Layout.cleanupFromClaudeSkills) {
         Remove-DirOrJunction $p
     }
 }
+if ($Layout.PSObject.Properties["cleanupFromCodexSkills"]) {
+    foreach ($name in $Layout.cleanupFromCodexSkills) {
+        $p = Join-Path $codexSkillsDir $name
+        if (Test-Path -LiteralPath $p) {
+            Write-Host "[CLEAN] removing $p"
+            Remove-DirOrJunction $p
+        }
+    }
+}
 
 # 3. Раскладка скиллов по слоям
 $repoSkillsRoot = Join-Path $RepoRoot "skills"
@@ -150,6 +159,25 @@ foreach ($s in $Layout.skills.claudeExtra) {
 $hooksSrc = Join-Path $RepoRoot $Layout.hooks.source
 foreach ($t in $Layout.hooks.targets) {
     Sync-Directory $hooksSrc (Resolve-UserPath $t)
+}
+
+# 4.5. Внешние наборы скиллов (например, ui-ux-pro-max -> Codex и Claude)
+if ($Layout.PSObject.Properties["externalSkillPacks"]) {
+    foreach ($pack in $Layout.externalSkillPacks) {
+        $packSrc = Resolve-UserPath $pack.source
+        if (-not (Test-Path -LiteralPath $packSrc)) {
+            Write-Warning "Внешний набор '$($pack.name)' не найден: $packSrc (пропущен)"
+            continue
+        }
+        $packSkills = Get-ChildItem -LiteralPath $packSrc -Directory -ErrorAction SilentlyContinue |
+            Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName "SKILL.md") }
+        foreach ($ps in $packSkills) {
+            foreach ($t in $pack.targets) {
+                $dstDir = Resolve-UserPath $t
+                Sync-Directory $ps.FullName (Join-Path $dstDir $ps.Name)
+            }
+        }
+    }
 }
 
 # 5. Автопроверка конфликтов и дублей
