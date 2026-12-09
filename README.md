@@ -8,7 +8,7 @@
 
 - **Слой `shared` (`~/.agents/skills/` + `~/.claude/skills/`)** - общие навыки для Codex, Antigravity и Claude Code (Antigravity и Codex читают `~/.agents/skills/` напрямую, поэтому дублей между ними нет).
 - **Слой `codexOnly` (`~/.codex/skills/`)** - навыки, нужные только Codex (`superpowers-extras`), чтобы не засорять контекст Antigravity.
-- **Слой `agyOnly` (`~/.gemini/config/plugins/d1pex-harness/skills/`)** - 7 методологических навыков Superpowers без оркестрации (в Antigravity оркестрацию закрывают встроенные `/swarm`, `invoke_subagent`, `run_workflow`).
+- **Локальный плагин Antigravity (`~/.gemini/config/plugins/d1pex-harness/`)** - правила (`antigravity.md`), хуки и MCP; методологические навыки Superpowers в Antigravity подключаются через официальный плагин `superpowers` без дублей.
 - **Внешние наборы (`externalSkillPacks`)** - сторонние плагины, которые нужно пробросить в другие агенты (например, `ui-ux-pro-max` из плагина Antigravity -> `~/.codex/skills/` и `~/.claude/skills/`).
 - **Хуки (`hooks/`)** - единый каталог хуков линкуется в `~/.agents/hooks/` (Codex + Claude) и `~/.gemini/config/plugins/d1pex-harness/hooks/` (Antigravity).
 
@@ -105,4 +105,4 @@ pwsh -NoProfile -File .\scripts\sync-harness.ps1 -Mode Copy
 
 ## Сторонние компоненты
 
-Плагины (`1c-skills`, `superpowers`, `ui-ux-pro-max`, `gdrive`), сторонние навыки (`grilling`, `domain-modeling`, `llm-council`) и MCP-серверы (`bsl-context`, `code-index`, `one-c-form-viewer`, `playwright`) устанавливаются отдельно - см. [SOURCES.md](SOURCES.md) и [INSTALL.md](INSTALL.md).
+Плагины (`1c-skills`, `superpowers`, `ui-ux-pro-max`, `gdrive`, `auth0`, встроенный `swarm`), сторонние навыки (`grilling`, `domain-modeling`, `llm-council`) и MCP-серверы (`bsl-context`, `code-index`, `one-c-form-viewer`, `playwright`) устанавливаются отдельно - см. [SOURCES.md](SOURCES.md) и [INSTALL.md](INSTALL.md).
