@@ -271,6 +271,12 @@ In 1C query language, `ПОДОБНО` (`LIKE`) treats `%`, `_`, `[...]` and `[^
 
 ---
 
+## BP 3.0 Non-Posting Documents (`РегламентнаяОперация`, `ОперацияБух`)
+
+In 1C:Accounting (БП 3.0), `Документ.РегламентнаяОперация` and `Документ.ОперацияБух` have `<Posting>Deny</Posting>` in metadata: they write accounting register records programmatically without setting `Проведен = Истина`. Filtering by `И Док.Проведен` always returns 0 rows. Use `И НЕ Док.ПометкаУдаления` instead.
+
+---
+
 ## DBMS Portability
 
 1C runs on multiple DBMS backends (MS SQL, PostgreSQL, IBM DB2, Oracle). Some behaviors differ:
