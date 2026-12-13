@@ -1,4 +1,5 @@
 /session.md
+rules/local-infra.md
 __pycache__/
 *.py[cod]
 .env

@@ -92,8 +92,10 @@ function Write-Utf8NoBom([string]$PathStr, [string]$Content) {
 
 Write-Host "=== d1pex-harness sync (Mode=$Mode, DryRun=$DryRun) ==="
 
-# 1. Сборка и раскладка правил (core.md + дельта агента)
+# 1. Сборка и раскладка правил (core.md + дельта агента; локальный rules/local-infra.md идет только в deployPath)
 $coreContent = (Get-Content -Raw -Encoding UTF8 (Join-Path $RepoRoot $Layout.rules.core)).TrimEnd()
+$localInfraPath = Join-Path $RepoRoot "rules\local-infra.md"
+$localInfraContent = if (Test-Path -LiteralPath $localInfraPath) { (Get-Content -Raw -Encoding UTF8 $localInfraPath).TrimEnd() } else { "" }
 foreach ($prop in $Layout.rules.targets.PSObject.Properties) {
     $agent = $prop.Name
     $cfg = $prop.Value
@@ -103,7 +105,8 @@ foreach ($prop in $Layout.rules.targets.PSObject.Properties) {
     Write-Utf8NoBom $repoOut $combinedRepo
 
     $deployOut = Resolve-UserPath $cfg.deployPath
-    $combinedDeploy = ($cfg.frontmatter + $combinedRepo) -replace "`r`n", "`n"
+    $deployBody = if ($localInfraContent) { $combinedRepo.TrimEnd() + "`n`n" + $localInfraContent + "`n" } else { $combinedRepo }
+    $combinedDeploy = ($cfg.frontmatter + $deployBody) -replace "`r`n", "`n"
     Write-Utf8NoBom $deployOut $combinedDeploy
     Write-Host "[RULE] $agent -> $repoOut & $deployOut ($([System.Text.Encoding]::UTF8.GetByteCount($combinedDeploy)) B)"
 }
