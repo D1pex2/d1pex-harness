@@ -53,7 +53,7 @@ cd d1pex-harness
 
 Для Codex объедини содержимое [AGENTS.md](AGENTS.md) с действующим личным или проектным AGENTS.md. На новом ПК без такого файла скопируй его целиком. Для ПК коллеги сохрани его личные предпочтения и уточни только конфликтующие правила. [rules/quality-check.md](rules/quality-check.md) размести в каталоге rules рядом с этим AGENTS.md либо исправь относительную ссылку на фактическое расположение.
 
-Для Antigravity используй адаптированный [antigravity.md](antigravity.md) (в нем уже убраны разделы Codex про `Astra`, `EVENTLOG_AUTORUN` и `superpowers-extras`, а протокол качества встроен внутрь) и объедини его с личным `~/.gemini/config/AGENTS.md` (или проектным `<проект>/AGENTS.md`). Standalone `AGENTS.md` работает без YAML frontmatter и активен всегда; файлы в `rules/*.md` подгружаются Antigravity автоматически только при наличии YAML frontmatter `trigger:`.
+Для Antigravity используй адаптированный [antigravity.md](antigravity.md) (в нем уже убраны разделы Codex про `EVENTLOG_AUTORUN` и `superpowers-extras`, а протокол качества встроен внутрь) и объедини его с личным `~/.gemini/config/AGENTS.md` (или проектным `<проект>/AGENTS.md`). Standalone `AGENTS.md` работает без YAML frontmatter и активен всегда; файлы в `rules/*.md` подгружаются Antigravity автоматически только при наличии YAML frontmatter `trigger:`.
 
 Для Claude Code перенеси подходящие правила в личный `~/.claude/CLAUDE.md` или проектный CLAUDE.md. Протокол качества размести рядом в rules или исправь ссылку. Сохрани предпочтения пользователя и действующие правила его проектов.
 

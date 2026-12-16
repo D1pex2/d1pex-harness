@@ -1,6 +1,6 @@
 ---
 name: setup-antigravity-env
-version: "1.0.2"
+version: "1.0.3"
 description: Установка, обновление и проверка среды Antigravity, навыков, плагинов, хуков и MCP без замены действующих настроек пользователя.
 disable-model-invocation: true
 ---
@@ -33,7 +33,7 @@ Antigravity поддерживает транспорты `stdio` (`command`, `a
 
 ## Правила и хуки
 
-Для Antigravity используй адаптированный файл [antigravity.md](../../antigravity.md) (без разделов Codex про `Astra`, `EVENTLOG_AUTORUN` и `superpowers-extras`, с вшитым контролем качества). Сохраняй текущий `~/.gemini/config/AGENTS.md` (или проектный `AGENTS.md`): не заменяй его целиком чужой копией, изменения правил показывай как точечные различия. Файлы внутри `~/.gemini/config/rules/*.md` и `.agents/rules/*.md` загружаются Antigravity только при наличии YAML frontmatter с полем `trigger:`; standalone `AGENTS.md` работает без frontmatter.
+Для Antigravity используй адаптированный файл [antigravity.md](../../antigravity.md) (без разделов Codex про `EVENTLOG_AUTORUN` и `superpowers-extras`, с вшитым контролем качества). Сохраняй текущий `~/.gemini/config/AGENTS.md` (или проектный `AGENTS.md`): не заменяй его целиком чужой копией, изменения правил показывай как точечные различия. Файлы внутри `~/.gemini/config/rules/*.md` и `.agents/rules/*.md` загружаются Antigravity только при наличии YAML frontmatter с полем `trigger:`; standalone `AGENTS.md` работает без frontmatter.
 
 Пользовательские хуки `one-c-rules-antigravity.js` и `one-c-detector.js` подключают правила 1С по признакам проекта, файлам и MCP 1С без списка клиентов. В `hooks.json` регистрируются `SessionStart`, `PreInvocation` и read-only `PostToolUse`. Рабочий каталог команды хука в Antigravity совпадает с каталогом `hooks.json`, поэтому относительный путь `./hooks/one-c-rules-antigravity.js` работает переносимо. При переносе окружения проверь хуки на временном проекте.
 
