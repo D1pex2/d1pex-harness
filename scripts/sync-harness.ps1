@@ -40,7 +40,7 @@ function Remove-DirOrJunction([string]$TargetPath) {
     }
 }
 
-function Sync-Directory([string]$SourcePath, [string]$TargetPath) {
+function Sync-Directory([string]$SourcePath, [string]$TargetPath, [switch]$ForceCopy) {
     if (-not (Test-Path -LiteralPath $SourcePath)) {
         Write-Warning "Источник не найден: $SourcePath"
         return
@@ -50,7 +50,7 @@ function Sync-Directory([string]$SourcePath, [string]$TargetPath) {
         New-Item -ItemType Directory -Path $parent -Force | Out-Null
     }
 
-    if ($Mode -eq "Link") {
+    if ($Mode -eq "Link" -and -not $ForceCopy) {
         if (Test-Path -LiteralPath $TargetPath) {
             $item = Get-Item -LiteralPath $TargetPath -Force
             if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -and ($item.Target -eq $SourcePath)) {
@@ -146,7 +146,8 @@ $repoSkillsRoot = Join-Path $RepoRoot "skills"
 
 foreach ($s in $Layout.skills.shared) {
     $src = Join-Path $repoSkillsRoot $s
-    Sync-Directory $src (Join-Path $agentsSkillsDir $s)
+    # Antigravity на Windows не индексирует NTFS Junction в ~/.agents/skills, поэтому туда всегда копируем обычные папки
+    Sync-Directory $src (Join-Path $agentsSkillsDir $s) -ForceCopy
     Sync-Directory $src (Join-Path $claudeSkillsDir $s)
 }
 foreach ($s in $Layout.skills.codexOnly) {
