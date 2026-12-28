@@ -23,10 +23,7 @@
       "eskiz-work-description",
       "init-1c-repo",
       "meshcentral",
-      "openwebui-admin-via-browser",
       "setup-1c-workspace",
-      "setup-antigravity-env",
-      "setup-codex-env",
       "zup-hr-api-reference"
     ],
     "codexOnly": [
@@ -43,14 +40,24 @@
     "synced",
     "superpowers-extras",
     "1c-storage-ops",
-    "1c-web-session"
+    "1c-web-session",
+    "openwebui-admin-via-browser",
+    "setup-antigravity-env",
+    "setup-codex-env",
+    "llm-council"
   ],
   "cleanupFromCodexSkills": [
     "1c-storage-ops",
-    "1c-web-session"
+    "1c-web-session",
+    "openwebui-admin-via-browser",
+    "setup-antigravity-env",
+    "setup-codex-env"
   ],
   "cleanupFromClaudeSkills": [
-    "helium-browser"
+    "helium-browser",
+    "openwebui-admin-via-browser",
+    "setup-antigravity-env",
+    "setup-codex-env"
   ],
   "rules": {
     "core": "rules/core.md",

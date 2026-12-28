@@ -1,6 +1,6 @@
 ---
 name: 1c-architecture-patterns
-description: Use when choosing the structure of a 1C extension or external data loader, especially for extensions of general modifications such as РТ_Доработки, borrowed forms, and existing integration modules.
+description: "Выбор архитектуры расширений 1С (РТ_Доработки, заимствованные формы, внешние загрузчики)."
 metadata:
   version: "1.0.0"
 ---
