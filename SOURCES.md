@@ -7,7 +7,7 @@
 | Проект | Зачем нужен |
 | --- | --- |
 | [obra/superpowers](https://github.com/obra/superpowers) | Уточнение задачи, планы, разработка, отладка, ревью и проверка завершения. В Antigravity устанавливается штатным плагином из маркетплейса (`antigravity-plugins-partners/plugin/superpowers`), в Codex и Claude Code - через их каталог плагинов. Выберите один источник без дублей. |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | Grilling для проверки идей и планов, domain-modeling для терминов и модели предметной области. |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | `domain-modeling` для терминов и модели предметной области (интерактивное интервью в Antigravity закрывается встроенным `/grill-me`). |
 | [Nikolay-Shirokov/cc-1c-skills](https://github.com/Nikolay-Shirokov/cc-1c-skills) | Создание и изменение объектов 1С, форм, макетов, расширений и обработок, работа с базами и веб-клиентом. Есть варианты для разных агентов и рантаймов. |
 | [tenfoldmarc/llm-council-skill](https://github.com/tenfoldmarc/llm-council-skill) | Совет моделей для разбора вопросов; нужна отдельная настройка провайдеров. |
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Проектирование, верстка и ревью UI/UX: стили, палитры, типографика, графики и дизайн-системы. Устанавливается через CLI (`ui-ux-pro-max-cli`), маркетплейс Claude Code или в Antigravity командой `agy plugin install`. |
@@ -29,9 +29,10 @@
 - [OpenAI Plugins](https://github.com/openai/plugins) - публичный каталог плагинов Codex.
 - [Antigravity Plugins](https://antigravity.google/docs/plugins) - плагины Antigravity через `Customizations > Marketplace` или `agy plugin install <имя-или-url>` (включая импорт совместимых плагинов из GitHub). В текущем окружении Antigravity подключены:
   - `superpowers` (`antigravity-plugins-partners/plugin/superpowers`) - методология разработки, планы, отладка и ревью.
-  - `auth0` (`antigravity-plugins-partners/plugin/auth0`) - интеграция и настройка Auth0 (аутентификация, сессии, RBAC, MFA, CheckMate).
-  - `gdrive` (`antigravity-plugins-official/plugin/gdrive`) - работа с Google Drive (поиск, скачивание, экспорт, доступ).
+  - `chrome-devtools-plugin` - отладка браузера, LCP, a11y, cookies и утечек памяти через Chrome DevTools MCP.
+  - Google Workspace (`gdrive`, `gmail`, `gsheets`, `gcalendar`, `gdocs`) - работа с Диском, почтой, таблицами, календарём и документами.
   - `1c-skills` и `ui-ux-pro-max` - навыки разработки 1С и UI/UX-дизайна.
+  - `d1pex-harness` - локальный плагин с правилами (`antigravity.md`), хуками 1С и MCP (`bsl-context`, `code-index`, `one-c-form-viewer`, `playwright`).
   - `swarm` - встроенный плагин роя агентов (`/swarm`).
 - [Telepath](https://github.com/Lemma-Company/telepath-plugin) - подключение Telegram через соответствующий плагин.
 - GitHub, Google Workspace, документы, таблицы, презентации и другие приложения устанавливаются через каталог вашего агента и требуют отдельной авторизации. У части встроенных компонентов нет подтвержденного отдельного публичного репозитория.

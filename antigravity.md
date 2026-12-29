@@ -34,7 +34,7 @@
 
 - Не выполняй удаление данных и непонятные команды. Боевые базы 1С - строго только чтение.
 - Не выводи пароли и токены в ответах, логах и коммитах.
-- Для GitLab REST API (группы, проекты, MR, пайплайны, логи) бери токен `api` из пользовательской переменной Windows `GITLAB_TOKEN` (`[Environment]::GetEnvironmentVariable('GITLAB_TOKEN', 'User')`) в заголовок `PRIVATE-TOKEN`.
+- Для работы с GitLab (группы, проекты, MR, пайплайны, логи) в первую очередь используй подключённый MCP `gitlab`; при отсутствии нужного метода или MCP бери токен `api` из пользовательской переменной Windows `GITLAB_TOKEN` (`[Environment]::GetEnvironmentVariable('GITLAB_TOKEN', 'User')`) в заголовок `PRIVATE-TOKEN`.
 
 # Git
 

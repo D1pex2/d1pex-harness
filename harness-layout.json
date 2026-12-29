@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Декларативная раскладка d1pex-harness для Codex, Antigravity и Claude Code.",
   "skills": {
     "shared": [
@@ -58,7 +58,9 @@
     "helium-browser",
     "openwebui-admin-via-browser",
     "setup-antigravity-env",
-    "setup-codex-env"
+    "setup-codex-env",
+    "llm-council",
+    "grilling"
   ],
   "rules": {
     "core": "rules/core.md",

@@ -1,6 +1,6 @@
 ---
 name: init-1c-repo
-version: 1.0.0
+version: 1.0.1
 description: "Создание git-репозитория 1С-проекта из тестовой базы: XML-выгрузка, каркас, vrunner, AGENTS.md, push."
 ---
 

@@ -1,6 +1,6 @@
 # Установка d1pex-harness для агента
 
-Цель: установить эту обвязку на другой ПК автора или ПК коллеги. Сторонние компоненты устанавливай нативно из исходных репозиториев. Локальные навыки и правила переноси файлами. Собственного установщика нет. Настройка выполняется на целевом ПК, без доступа к исходной машине автора.
+Цель: установить эту обвязку на другой ПК автора или ПК коллеги. Сторонние компоненты устанавливай нативно из исходных репозиториев. Локальные навыки, правила и хуки раскладывай через `scripts/sync-harness.ps1` (`-Mode Link` на рабочей машине или `-Mode Copy` для переноса) либо вручную файлами. Настройка выполняется на целевом ПК, без доступа к исходной машине автора.
 
 ## 1. Определи состав
 
@@ -39,8 +39,8 @@ cd d1pex-harness
 
 | Агент | Личная установка | Установка в проект |
 | --- | --- | --- |
-| Codex | `~/.agents/skills/` | `<проект>/.agents/skills/` |
-| Antigravity | `~/.gemini/config/skills/` | `<проект>/.agents/skills/` |
+| Codex | `~/.agents/skills/` (общие) и `~/.codex/skills/` (только Codex) | `<проект>/.agents/skills/` |
+| Antigravity | `~/.agents/skills/` (обычные папки, не NTFS Junction на Windows) | `<проект>/.agents/skills/` |
 | Claude Code | `~/.claude/skills/` | `<проект>/.claude/skills/` |
 
 Источники: [навыки Codex](https://learn.chatgpt.com/docs/build-skills), [навыки Antigravity](https://antigravity.google/docs/skills), [навыки Claude Code](https://code.claude.com/docs/en/skills).
@@ -53,7 +53,7 @@ cd d1pex-harness
 
 Для Codex объедини содержимое [AGENTS.md](AGENTS.md) с действующим личным или проектным AGENTS.md. На новом ПК без такого файла скопируй его целиком. Для ПК коллеги сохрани его личные предпочтения и уточни только конфликтующие правила. [rules/quality-check.md](rules/quality-check.md) размести в каталоге rules рядом с этим AGENTS.md либо исправь относительную ссылку на фактическое расположение.
 
-Для Antigravity используй адаптированный [antigravity.md](antigravity.md) (в нем уже убраны разделы Codex про `EVENTLOG_AUTORUN` и `superpowers-extras`, а протокол качества встроен внутрь) и объедини его с личным `~/.gemini/config/AGENTS.md` (или проектным `<проект>/AGENTS.md`). Standalone `AGENTS.md` работает без YAML frontmatter и активен всегда; файлы в `rules/*.md` подгружаются Antigravity автоматически только при наличии YAML frontmatter `trigger:`.
+Для Antigravity используй [antigravity.md](antigravity.md) (собран из `rules/core.md` + `rules/antigravity.md`; чек-лист качества вынесен в `rules/quality-check.md`). Скрипт `scripts/sync-harness.ps1` добавляет YAML frontmatter `trigger: always_on`, при наличии дописывает gitignored `rules/local-infra.md` и раскладывает итог в `~/.gemini/config/plugins/d1pex-harness/rules/antigravity.md`. При ручной установке без плагина файл можно объединить с личным `~/.gemini/config/AGENTS.md` (standalone `AGENTS.md` работает без frontmatter; файлы в `rules/*.md` подгружаются Antigravity только при наличии `trigger:`).
 
 Для Claude Code перенеси подходящие правила в личный `~/.claude/CLAUDE.md` или проектный CLAUDE.md. Протокол качества размести рядом в rules или исправь ссылку. Сохрани предпочтения пользователя и действующие правила его проектов.
 

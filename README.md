@@ -6,7 +6,7 @@
 
 Все общие файлы хранятся в этом репозитории как единый источник правды и раскладываются по трем слоям через **NTFS Junction** (`-Mode Link`) или копирование (`-Mode Copy`):
 
-- **Слой `shared` (`~/.agents/skills/` + `~/.claude/skills/`)** - общие навыки для Codex, Antigravity и Claude Code (Antigravity и Codex читают `~/.agents/skills/` напрямую, поэтому дублей между ними нет).
+- **Слой `shared` (`~/.agents/skills/` + `~/.claude/skills/`)** - общие навыки для Codex, Antigravity и Claude Code (в `~/.agents/skills/` копируются обычными каталогами через `-ForceCopy`, так как Antigravity на Windows не индексирует NTFS Junction; в `~/.claude/skills/` - через Junction).
 - **Слой `codexOnly` (`~/.codex/skills/`)** - навыки, нужные только Codex (`superpowers-extras`), чтобы не засорять контекст Antigravity.
 - **Локальный плагин Antigravity (`~/.gemini/config/plugins/d1pex-harness/`)** - правила (`antigravity.md`), хуки и MCP; методологические навыки Superpowers в Antigravity подключаются через официальный плагин `superpowers` без дублей.
 - **Внешние наборы (`externalSkillPacks`)** - сторонние плагины, которые нужно пробросить в другие агенты (например, `ui-ux-pro-max` из плагина Antigravity -> `~/.codex/skills/` и `~/.claude/skills/`).
@@ -24,12 +24,13 @@ d1pex-harness/
 │   ├── codex.md              # Платформенная дельта для Codex
 │   ├── antigravity.md        # Платформенная дельта для Antigravity
 │   ├── claude.md             # Платформенная дельта для Claude Code
+│   ├── local-infra.md        # Локальная карта серверов и дисков (gitignored, подключается только при sync)
 │   └── quality-check.md      # Подробный чек-лист самопроверки для немелких задач
 ├── AGENTS.md                 # Сгенерированные правила для Codex (core + codex)
 ├── antigravity.md            # Сгенерированные правила для Antigravity (core + antigravity)
 ├── CLAUDE.md                 # Сгенерированные правила для Claude Code (core + claude)
 ├── hooks/                    # Автоподключение 1c-development-rules по признакам проекта 1С
-├── skills/                   # 24 навыка (разработка 1С, БСП, ЗУП, запросы, среда)
+├── skills/                   # 24 навыка (1С, БСП, ЗУП, запросы, сервисы, среда)
 ├── INSTALL.md                # Подробная инструкция установки
 ├── SOURCES.md                # Сторонние плагины и MCP-серверы
 └── NOTICE.md                 # Уведомления об источниках и лицензиях
@@ -98,11 +99,11 @@ pwsh -NoProfile -File .\scripts\sync-harness.ps1 -Mode Copy
 | :--- | :--- |
 | `init-1c-repo` | Инициализация Git-репозитория 1С-проекта из серверной базы |
 | `setup-1c-workspace` | Настройка индексов (`code-index`, `bsl-context`) и `.v8-project.json` проекта |
-| `setup-antigravity-env` | Runbook развертывания и проверки среды Antigravity (`disable-model-invocation`) |
-| `setup-codex-env` | Runbook развертывания и проверки среды Codex (`disable-model-invocation`) |
-| `openwebui-admin-via-browser` | Администрирование Open WebUI через браузер и его API со страницы |
+| `eskiz-work-description` | Подготовка plain-text описания для документа «Работа» в 1С Эскиз |
+| `meshcentral` | Безопасное удаленное управление машинами через MeshCentral CLI (`mc.ps1`) |
+| `new-service-blueprint` | Стандарт полного цикла проектирования, безопасности, CI/CD и запуска нового сервиса |
 | `superpowers-extras` | Дополнения к Superpowers (только Codex и Claude) |
 
 ## Сторонние компоненты
 
-Плагины (`1c-skills`, `superpowers`, `ui-ux-pro-max`, `gdrive`, `auth0`, встроенный `swarm`), сторонние навыки (`grilling`, `domain-modeling`, `llm-council`) и MCP-серверы (`bsl-context`, `code-index`, `one-c-form-viewer`, `playwright`) устанавливаются отдельно - см. [SOURCES.md](SOURCES.md) и [INSTALL.md](INSTALL.md).
+Плагины (`1c-skills`, `superpowers`, `ui-ux-pro-max`, `chrome-devtools-plugin`, Google Workspace `gdrive`/`gmail`/`gsheets`/`gcalendar`/`gdocs`, встроенный `swarm`), сторонние навыки (`domain-modeling`) и MCP-серверы (`bsl-context`, `code-index`, `one-c-form-viewer`, `playwright`) устанавливаются отдельно - см. [SOURCES.md](SOURCES.md) и [INSTALL.md](INSTALL.md).
